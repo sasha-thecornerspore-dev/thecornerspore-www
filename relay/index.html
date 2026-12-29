@@ -39,6 +39,7 @@ section,#run,#donate{scroll-margin-top:24px}
 </style>
 </head>
 <body>
+<!--email_off-->
 <main style="position:relative;min-height:100vh;overflow-x:hidden;background:radial-gradient(120% 70% at 50% 0%, #1b1d33 0%, #0d0e18 65%);color:#cdc6f2;font-size:14px;line-height:1.6">
   <div style="position:fixed;inset:0;z-index:40;pointer-events:none;background:repeating-linear-gradient(to bottom, rgba(0,0,0,0.32) 0px, rgba(0,0,0,0.32) 1px, transparent 1px, transparent 3px)"></div>
   <div style="position:fixed;left:0;right:0;top:0;height:22vh;z-index:41;pointer-events:none;background:linear-gradient(to bottom, rgba(145,132,217,0.075), transparent 65%);animation:roll 9s linear infinite"></div>
@@ -203,8 +204,15 @@ Log            notice syslog</pre>
         <div style="font-size:11px;color:#6f679b">published at keys.openpgp.org</div>
         <div style="font-size:12px;color:#8c83c4">Encrypted mail preferred for anything sensitive.</div>
       </div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #2b2741;border-radius:8px;background:rgba(20,21,36,0.6)">
+        <div style="font-size:11px;letter-spacing:0.2em;color:#9184d9">06 / ONION</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="http://k3jqeixfbw754rm3cvh7u5lkhz3cbzzfu7ki7tupzvjvmojfh3q2cbid.onion" style="font-size:13px;word-break:break-all;line-height:1.7;letter-spacing:0.01em">k3jqeixfbw754rm3cvh7u5lkhz3cbzzfu7ki7tupzvjvmojfh3q2cbid.onion</a>
+          <div style="font-size:12px;color:#8c83c4;text-wrap:pretty">A copy of this page, reachable only through Tor Browser. Nothing leaves the network on the way.</div>
+        </div>
+      </div>
       <div id="donate" style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #423a6a;border-radius:8px;background:rgba(43,39,65,0.35)">
-        <div style="font-size:11px;letter-spacing:0.2em;color:#9184d9">06 / SPONSOR BANDWIDTH</div>
+        <div style="font-size:11px;letter-spacing:0.2em;color:#9184d9">07 / SPONSOR BANDWIDTH</div>
         <p style="margin:0;color:#a79eda;font-size:13px;text-wrap:pretty">Running your own relay helps the network more than any donation can, and funding the Tor Project helps more than funding me. If you'd still rather send something here, it covers transit and lets me raise the bandwidth ceiling.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:2px">
           <a class="btn btn-primary" href="https://donate.torproject.org" target="_blank" rel="noopener">fund the Tor Project</a>
@@ -224,7 +232,8 @@ Log            notice syslog</pre>
     </footer>
   </div>
 </main>
-<script>
+<!--/email_off-->
+<script data-cfasync="false">
 (function(){
   var L=["> tor 0.4.9.17 starting on FreeBSD","> parsing /etc/tor/torrc ....................... ok","> bootstrapping: connecting to directory authorities .... 100%","> loading consensus, consensus weight 330 ....... ok","> publishing server descriptor .................. ok","> self-test: ORPort 9001 reachable from outside .. ok","> relaying for strangers, indefinitely"];
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
