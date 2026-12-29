@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thecornersporerelay · the corner spore</title>
+<meta name="description" content="thecornersporerelay is a volunteer-operated, non-exit relay in the Tor network, run by the corner spore.">
+<meta name="theme-color" content="#0d0e18">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://www.thecornerspore.dev/relay/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0e18'/%3E%3Cg fill='none' stroke='%239184d9' stroke-width='4'%3E%3Ccircle cx='32' cy='32' r='21'/%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23b5abfc'/%3E%3C/svg%3E">
+<style>
+/* Self-contained on purpose: no web fonts, no CDN, no third-party requests. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#0d0e18}
+body{margin:0;background:#0d0e18}
+main,pre,h1{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+a{color:#b5abfc;text-decoration:none}
+a:hover{color:#e7e5fe;text-shadow:0 0 12px rgba(145,132,217,.85)}
+p a{text-decoration:underline;text-underline-offset:3px}
+.home{color:#e7e5fe;margin-right:auto;text-shadow:0 0 10px rgba(145,132,217,.6)}
+::selection{background:rgba(145,132,217,.35)}
+:focus-visible{outline:2px solid #9184d9;outline-offset:2px}
+section,#run,#donate{scroll-margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;line-height:1.2;color:#e9e9ed;border:1px solid transparent;padding:8px 13px;border-radius:8px}
+.btn-primary{color:#9184d9;border-color:#9184d9}.btn-primary:hover{background:rgba(145,132,217,.12)}
+.btn-secondary{border-color:rgba(233,233,237,.16)}.btn-secondary:hover{background:rgba(233,233,237,.07)}
+.btn-ghost{color:#9184d9;padding-inline:6px}.btn-ghost:hover{background:rgba(145,132,217,.1)}
+.tag{display:inline-flex;align-items:center;font-size:11px;letter-spacing:.02em;padding:3px 10px;border-radius:6px}
+.tag-accent{background:#423a6a;color:#f5f4ff}.tag-outline{border:1px solid #9184d9;color:#9184d9}
+#boot{display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+@keyframes blk{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flick{0%,100%{opacity:.98}8%{opacity:.9}9%{opacity:1}62%{opacity:.93}}
+@keyframes roll{from{transform:translateY(-120%)}to{transform:translateY(420%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:760px){main>div:nth-child(3){box-shadow:inset 0 0 70px 6px rgba(0,0,0,.5)!important;left:0!important;top:0!important}}
+@media (max-width:560px){header pre{font-size:min(12px,2.55vw)!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+<main style="position:relative;min-height:100vh;overflow-x:hidden;background:radial-gradient(120% 70% at 50% 0%, #1b1d33 0%, #0d0e18 65%);color:#cdc6f2;font-size:14px;line-height:1.6">
+  <div style="position:fixed;inset:0;z-index:40;pointer-events:none;background:repeating-linear-gradient(to bottom, rgba(0,0,0,0.32) 0px, rgba(0,0,0,0.32) 1px, transparent 1px, transparent 3px)"></div>
+  <div style="position:fixed;left:0;right:0;top:0;height:22vh;z-index:41;pointer-events:none;background:linear-gradient(to bottom, rgba(145,132,217,0.075), transparent 65%);animation:roll 9s linear infinite"></div>
+  <div style="position: fixed; inset: 0; z-index: 42; pointer-events: none; box-shadow: inset 0 0 200px 60px rgba(0,0,0,0.72); left: -31px; top: -45px"></div>
+
+  <div style="position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:28px clamp(18px,4vw,40px) 80px;display:flex;flex-direction:column;gap:72px;animation:flick 6.5s ease-in-out infinite">
+
+    <nav aria-label="Primary" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:12px;letter-spacing:0.1em;color:#7d72b8;padding-bottom:4px">
+      <a class="home" href="/">← thecornerspore.dev</a>
+      <a href="#stats">STATS</a>
+      <a href="#why">WHY</a>
+      <a href="#torrc">TORRC</a>
+      <a href="#abuse">ABUSE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+
+    <header style="display:flex;flex-direction:column;gap:26px">
+      <pre style="margin:0;font-size:12px;line-height:1.2;color:#9184d9;text-shadow:0 0 8px rgba(145,132,217,0.7),0 0 24px rgba(145,132,217,0.3);overflow-x:auto">┌──────────────────────────────────────────────────────────────┐
+│  t h e c o r n e r s p o r e r e l a y     [ ORPort 9001 ]   │
+└──────────────────────────────────────────────────────────────┘</pre>
+
+      <div style="display:flex;flex-direction:column;gap:5px;min-height:132px;color:#a79eda;font-size:13px">
+        <div id="boot" aria-hidden="true"></div>
+        <div style="color:#e7e5fe;text-shadow:0 0 12px rgba(145,132,217,0.9);animation:blk 1s steps(1,end) infinite">█</div>
+      </div>
+
+      <h1 style="margin:0;font-weight:700;font-size:clamp(29px,5.4vw,46px);line-height:1.08;letter-spacing:-0.025em;color:#e7e5fe;text-shadow:0 0 14px rgba(145,132,217,0.8),0 0 48px rgba(145,132,217,0.35);max-width:780px;text-wrap:pretty">Encrypted traffic passes through this machine and leaves no trace of who sent it.</h1>
+
+      <p style="margin:0;max-width:660px;color:#a79eda;text-wrap:pretty">thecornersporerelay is a volunteer-operated node in the Tor network. It forwards traffic it cannot read, keeps no logs, and knows nothing about either end of the circuits it carries.</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
+        <a class="btn btn-primary" href="https://metrics.torproject.org/rs.html#details/C4B991FB16E792E8BB5B844A03C21A7A861C75FE" target="_blank" rel="noopener">./relay-search</a>
+        <a class="btn btn-secondary" href="#run">run your own node</a>
+        <a class="btn btn-ghost" href="#donate">sponsor bandwidth</a>
+      </div>
+    </header>
+
+    <section id="stats" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:11px;letter-spacing:0.2em;color:#9184d9">01 / STATUS</span>
+        <span style="flex:1;height:1px;background:linear-gradient(to right,rgba(145,132,217,0.4),transparent)"></span>
+        <span style="font-size:11px;color:#b5abfc;animation:pulse 2.4s ease-in-out infinite">● RUNNING AS OF 2026-12-29 UTC</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#332e57;border:1px solid #332e57;border-radius:8px;overflow:hidden">
+        <div style="padding:16px 18px;background:rgba(20,21,36,0.9);display:flex;flex-direction:column;gap:3px">
+          <div style="font-size:10px;letter-spacing:0.16em;color:#7d72b8">ADVERTISED BANDWIDTH</div>
+          <div style="font-size:22px;color:#e7e5fe;text-shadow:0 0 12px rgba(145,132,217,0.55)">1.62 <span style="font-size:12px;color:#8c83c4">MiB/s</span></div>
+        </div>
+        <div style="padding:16px 18px;background:rgba(20,21,36,0.9);display:flex;flex-direction:column;gap:3px">
+          <div style="font-size:10px;letter-spacing:0.16em;color:#7d72b8">RELAYED, LAST 30 DAYS</div>
+          <div style="font-size:22px;color:#e7e5fe;text-shadow:0 0 12px rgba(145,132,217,0.55)">~1.0 <span style="font-size:12px;color:#8c83c4">TB</span></div>
+        </div>
+        <div style="padding:16px 18px;background:rgba(20,21,36,0.9);display:flex;flex-direction:column;gap:3px">
+          <div style="font-size:10px;letter-spacing:0.16em;color:#7d72b8">CONSENSUS WEIGHT</div>
+          <div style="font-size:22px;color:#e7e5fe;text-shadow:0 0 12px rgba(145,132,217,0.55)">330</div>
+        </div>
+        <div style="padding:16px 18px;background:rgba(20,21,36,0.9);display:flex;flex-direction:column;gap:3px">
+          <div style="font-size:10px;letter-spacing:0.16em;color:#7d72b8">FLAGS</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;padding-top:3px">
+            <span class="tag tag-accent">Fast</span>
+            <span class="tag tag-accent">Running</span>
+            <span class="tag tag-accent">Stable</span>
+            <span class="tag tag-outline">V2Dir</span>
+            <span class="tag tag-outline">Valid</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div id="spark" aria-hidden="true" style="display:flex;align-items:flex-end;gap:2px;height:64px;padding:12px 14px;border:1px solid #2b2741;border-radius:8px;background:rgba(20,21,36,0.6)">
+          
+        </div>
+        <div style="font-size:11px;color:#6f679b">ORPort heartbeat — an animation, not live telemetry. The figures above are a snapshot; current ones live on the <a href="https://metrics.torproject.org/rs.html#details/C4B991FB16E792E8BB5B844A03C21A7A861C75FE" target="_blank" rel="noopener">Relay Search page</a>.</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0;border:1px solid #2b2741;border-radius:8px;overflow:hidden;font-size:13px">
+        <div style="display:flex;gap:16px;padding:11px 16px;background:rgba(26,28,43,0.9);border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">Nickname</span><span style="color:#e7e5fe">thecornersporerelay</span></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">OR Addresses</span><span style="color:#e7e5fe">port 9001, IPv4 and IPv6 &nbsp;<a href="https://metrics.torproject.org/rs.html#details/C4B991FB16E792E8BB5B844A03C21A7A861C75FE" target="_blank" rel="noopener">current addresses</a></span></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">Contact</span><a href="mailto:sasha@thecornerspore.dev">sasha@thecornerspore.dev</a></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">Dir Address</span><span style="color:#6f679b">none</span></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">Fingerprint</span><span style="color:#e7e5fe;word-break:break-all">C4B991FB16E792E8BB5B844A03C21A7A861C75FE</span></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">Platform</span><span style="color:#e7e5fe">Tor 0.4.9.17 on FreeBSD</span></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">Network</span><span style="color:#e7e5fe">AS7922 · Comcast Cable Communications, LLC · United States</span></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">Exit policy</span><span style="color:#e7e5fe">reject *:*&nbsp;&nbsp;<span style="color:#6f679b">— non-exit relay</span></span></div>
+        <div style="display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid #2b2741"><span style="color:#7d72b8;width:clamp(96px,26vw,170px);flex:none">First seen</span><span style="color:#e7e5fe">2025-08-08 &nbsp;<span style="color:#6f679b">— current identity key since 2026-10-24</span></span></div>
+        
+      </div>
+
+      
+    </section>
+
+    <section id="why" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:11px;letter-spacing:0.2em;color:#9184d9">02 / WHY THIS EXISTS</span>
+        <span style="flex:1;height:1px;background:linear-gradient(to right,rgba(145,132,217,0.4),transparent)"></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+        <div style="display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #2b2741;border-radius:8px;background:rgba(20,21,36,0.6)">
+          <div style="color:#9184d9;font-size:11px;letter-spacing:0.14em">THREE HOPS</div>
+          <p style="margin:0;color:#a79eda;font-size:13px;text-wrap:pretty">Tor wraps a request in three layers of encryption and sends it through three volunteer relays. Each one peels off a layer and learns only its neighbours — never both the source and the destination.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #2b2741;border-radius:8px;background:rgba(20,21,36,0.6)">
+          <div style="color:#9184d9;font-size:11px;letter-spacing:0.14em">WHO IT CARRIES</div>
+          <p style="margin:0;color:#a79eda;font-size:13px;text-wrap:pretty">Journalists filing from hostile countries. Domestic-abuse survivors researching a way out. People whose ISP sells their browsing history. Ordinary readers who would rather not be profiled.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #2b2741;border-radius:8px;background:rgba(20,21,36,0.6)">
+          <div style="color:#9184d9;font-size:11px;letter-spacing:0.14em">WHY MORE RELAYS</div>
+          <p style="margin:0;color:#a79eda;font-size:13px;text-wrap:pretty">The network's anonymity comes from diversity: many operators, many networks, many jurisdictions. Every additional relay makes traffic-correlation attacks more expensive and the whole network faster.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="torrc" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:11px;letter-spacing:0.2em;color:#9184d9">03 / CONFIGURATION</span>
+        <span style="flex:1;height:1px;background:linear-gradient(to right,rgba(145,132,217,0.4),transparent)"></span>
+      </div>
+      <div style="border:1px solid #2b2741;border-radius:8px;overflow:hidden;background:rgba(13,14,24,0.85)">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 14px;background:rgba(26,28,43,0.9);border-bottom:1px solid #2b2741;font-size:11px;letter-spacing:0.1em;color:#7d72b8">
+          <span style="width:7px;height:7px;border-radius:50%;background:#9184d9;box-shadow:0 0 8px #9184d9"></span>
+          <span>/etc/tor/torrc</span>
+        </div>
+        <pre style="margin:0;padding:18px;font-size:13px;line-height:1.75;color:#cdc6f2;overflow-x:auto"><span style="color:#6f679b"># thecornersporerelay — non-exit relay</span>
+Nickname       thecornersporerelay
+ORPort         9001
+ContactInfo    sasha@thecornerspore.dev pgp:D2710747231B7ECD4E1D611B80B826CEE7A8BD35
+ExitRelay      0
+ExitPolicy     reject *:*
+SocksPort      0
+DirPort        0
+<span style="color:#6f679b"># FreeBSD, tor 0.4.9.17 — advertising 1.62 MiB/s</span>
+Log            notice syslog</pre>
+      </div>
+      <p id="run" style="margin:0;color:#a79eda;font-size:13px;max-width:680px;text-wrap:pretty">Copy it, change the nickname and contact, open the port. A relay runs comfortably on a $5 VPS or a spare box in a closet — the <a href="https://community.torproject.org/relay/" target="_blank" rel="noopener">Tor community guide</a> walks through hardening and monitoring.</p>
+    </section>
+
+    <section id="abuse" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:11px;letter-spacing:0.2em;color:#9184d9">04 / ABUSE &amp; LEGAL</span>
+        <span style="flex:1;height:1px;background:linear-gradient(to right,rgba(145,132,217,0.4),transparent)"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #423a6a;border-radius:8px;background:rgba(43,39,65,0.35)">
+        <div style="color:#e7e5fe;font-size:15px">If traffic from this relay reached you, this is what it was.</div>
+        <p style="margin:0;color:#a79eda;font-size:13px;max-width:760px;text-wrap:pretty">Its current addresses are listed on <a href="https://metrics.torproject.org/rs.html#details/C4B991FB16E792E8BB5B844A03C21A7A861C75FE" target="_blank" rel="noopener">Relay Search</a>. This host is a Tor relay, not the origin of any connection. It forwards encrypted traffic between other relays on behalf of users it cannot identify. No content is stored, no logs of user activity are kept, and the operator has no technical means of determining who originated a given circuit — so a subpoena for those records has nothing to answer with.</p>
+        <p style="margin:0;color:#a79eda;font-size:13px;max-width:760px;text-wrap:pretty">Complaints are read and answered promptly. If a specific incident needs discussion, write to the contact address with timestamps in UTC.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
+          <a class="btn btn-secondary" href="mailto:sasha@thecornerspore.dev">email the operator</a>
+          <a class="btn btn-ghost" href="https://community.torproject.org/relay/community-resources/tor-abuse-templates/" target="_blank" rel="noopener">Tor abuse FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
+      <div style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #2b2741;border-radius:8px;background:rgba(20,21,36,0.6)">
+        <div style="font-size:11px;letter-spacing:0.2em;color:#9184d9">05 / OPERATOR</div>
+        <div style="color:#e7e5fe;font-size:17px">sasha</div>
+        <a href="mailto:sasha@thecornerspore.dev" style="font-size:13px">sasha@thecornerspore.dev</a>
+        <div style="height:1px;background:linear-gradient(to right,rgba(145,132,217,0.3),transparent)"></div>
+        <div style="font-size:11px;letter-spacing:0.14em;color:#7d72b8">PGP FINGERPRINT</div>
+        <a href="https://keys.openpgp.org/search?q=D2710747231B7ECD4E1D611B80B826CEE7A8BD35" target="_blank" rel="noopener" style="font-size:13px;word-break:break-all;line-height:1.7">D271 0747 231B 7ECD 4E1D<br>611B 80B8 26CE E7A8 BD35</a>
+        <div style="font-size:11px;color:#6f679b">published at keys.openpgp.org</div>
+        <div style="font-size:12px;color:#8c83c4">Encrypted mail preferred for anything sensitive.</div>
+      </div>
+      <div id="donate" style="display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #423a6a;border-radius:8px;background:rgba(43,39,65,0.35)">
+        <div style="font-size:11px;letter-spacing:0.2em;color:#9184d9">06 / SPONSOR BANDWIDTH</div>
+        <p style="margin:0;color:#a79eda;font-size:13px;text-wrap:pretty">Running your own relay helps the network more than any donation can, and funding the Tor Project helps more than funding me. If you'd still rather send something here, it covers transit and lets me raise the bandwidth ceiling.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:2px">
+          <a class="btn btn-primary" href="https://donate.torproject.org" target="_blank" rel="noopener">fund the Tor Project</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;padding-top:6px;border-top:1px solid rgba(145,132,217,0.2)">
+          <div style="font-size:10px;letter-spacing:0.16em;color:#7d72b8;padding-top:8px">BITCOIN <span style="color:#6f679b;letter-spacing:0.04em">— on-chain, traceable</span></div>
+          <div style="font-size:12px;color:#e7e5fe;word-break:break-all;line-height:1.7">bc1qklqm648mw5rgq73ha42sgg2te8vtttmd5fq6fl</div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:12px;color:#6f679b;padding-top:8px">
+      <span style="height:1px;flex:1;min-width:80px;background:linear-gradient(to right,transparent,rgba(145,132,217,0.3) 48px,rgba(145,132,217,0.3) calc(100% - 48px),transparent)"></span>
+      <span>no logs · no analytics · no trackers</span>
+      <span style="color:#4d4670">·</span>
+      <span><span id="clock">--:--:--</span> UTC</span>
+    </footer>
+  </div>
+</main>
+<script>
+(function(){
+  var L=["> tor 0.4.9.17 starting on FreeBSD","> parsing /etc/tor/torrc ....................... ok","> bootstrapping: connecting to directory authorities .... 100%","> loading consensus, consensus weight 330 ....... ok","> publishing server descriptor .................. ok","> self-test: ORPort 9001 reachable from outside .. ok","> relaying for strangers, indefinitely"];
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var boot=document.getElementById('boot'),spark=document.getElementById('spark'),clock=document.getElementById('clock');
+  // Reserve the finished height so typing never pushes the page down.
+  var rows=L.map(function(t){var d=document.createElement('div');d.textContent=t;boot.appendChild(d);return d});
+  if(!still){
+    var size=function(){rows.forEach(function(d,i){var t=d.textContent;d.style.minHeight='';d.textContent=L[i];var h=d.offsetHeight;d.textContent=t;d.style.minHeight=h+'px'})};
+    size();addEventListener('resize',size);
+    rows.forEach(function(d){d.textContent=''});
+    var i=0,c=0,t=setInterval(function(){c+=2;rows[i].textContent=L[i].slice(0,c);if(c>=L[i].length){i++;c=0;if(i>=L.length)clearInterval(t)}},26);
+  }
+  var v=[],bars=[];
+  for(var k=0;k<60;k++){v.push(20+Math.random()*70);var b=document.createElement('div');b.style.cssText='flex:1;background:linear-gradient(to top,#5d5294,#b5abfc);border-radius:1px;box-shadow:0 0 6px rgba(145,132,217,.4)';spark.appendChild(b);bars.push(b)}
+  function draw(){bars.forEach(function(b,n){b.style.height=v[n].toFixed(1)+'%'})}
+  function tick(){clock.textContent=new Date().toISOString().slice(11,19)}
+  draw();tick();setInterval(tick,1000);
+  if(!still)setInterval(function(){v.push(Math.max(8,Math.min(96,v[59]+(Math.random()-.5)*26)));v.shift();draw()},900);
+})();
+</script>
+</body>
+</html>
